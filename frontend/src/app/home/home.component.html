@@ -1,0 +1,57 @@
+
+<div class="container py-5 mt-4">
+  <div class="text-center mb-5">
+    <h1 class="display-4 fw-bold">Explore Our Products</h1>
+    <p class="text-muted">Premium quality items delivered to your doorstep.</p>
+  </div>
+
+  @if (isLoading()) {
+    <div class="d-flex justify-content-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+    </div>
+  } @else {
+    <div class="row g-4">
+      @for (product of products(); track product.id) {
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card h-100 border-0 shadow-sm product-card" [routerLink]="['/product', product.id]">
+            <div class="img-container p-3">
+              <img [src]="product.imgUrl" class="card-img-top" [alt]="product.name">
+            </div>
+            <div class="card-body">
+              <h6 class="card-title text-truncate">{{ product.name }}</h6>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-primary">${{ product.price }}</span>
+                <button class="btn btn-sm btn-light rounded-pill">View</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="text-center py-5">
+          <p class="text-muted">No products found.</p>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<style>
+  .product-card {
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+  }
+  .img-container {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-img-top {
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+</style>
