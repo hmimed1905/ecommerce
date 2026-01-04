@@ -1,0 +1,26 @@
+<div class="post-detail container mx-auto p-4">
+    <button (click)="goBack()" class="px-4 py-2 border rounded bg-amber-300  hover:bg-amber-400 cursor-pointer my-4">← Back to Posts</button>
+
+  <!-- Loading -->
+  @if (isLoading()) {
+    <div class="loading">Loading post...</div>
+  }
+
+  <!-- Error -->
+  @if (errorMessage()) {
+    <div class="text-red-600 error">{{ errorMessage() }}</div>
+  }
+
+  <!-- Post content -->
+  @if (!isLoading() && hasPost()) {
+    <div class="border rounded-lg p-4 shadow-md">
+      <h2 class="text-3xl font-bold mb-2">{{ post()?.title }}</h2>
+      <p class="text-gray-700">{{ post()?.body }}</p>
+    </div>
+  }
+
+  <!-- Empty state if post not found -->
+  @if (!isLoading() && !hasPost() && !errorMessage()) {
+    <div class="text-center text-gray-500">Post not found</div>
+  }
+</div>
